@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Code and Clues Chat Box</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .chat-container {
+      width: 400px;
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .chat-header {
+      background: #0078D7;
+      color: white;
+      text-align: center;
+      padding: 15px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .chat-box {
+      flex: 1;
+      padding: 15px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .message {
+      padding: 10px 15px;
+      border-radius: 15px;
+      max-width: 75%;
+      line-height: 1.4;
+    }
+
+    .user {
+      background: #0078D7;
+      color: white;
+      align-self: flex-end;
+      border-bottom-right-radius: 0;
+    }
+
+    .bot {
+      background: #e5e5ea;
+      color: black;
+      align-self: flex-start;
+      border-bottom-left-radius: 0;
+    }
+
+    .chat-input {
+      display: flex;
+      border-top: 1px solid #ddd;
+    }
+
+    .chat-input input {
+      flex: 1;
+      border: none;
+      padding: 15px;
+      font-size: 16px;
+      outline: none;
+    }
+
+    .chat-input button {
+      background: #0078D7;
+      color: white;
+      border: none;
+      padding: 0 20px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .chat-input button:hover {
+      background: #005bb5;
+    }
+  </style>
+</head>
+<body>
+  <div class="chat-container">
+    <div class="chat-header">🔍 Codes and Clues Chat</div>
+    <div class="chat-box" id="chat-box">
+      <div class="message bot">Hi! Enter a code like <b>CODE1</b> to get your clue.</div>
+    </div>
+    <div class="chat-input">
+      <input type="text" id="user-input" placeholder="Type your code here..." />
+      <button onclick="sendMessage()">Send</button>
+    </div>
+  </div>
+
+  <script>
+    const codes_and_clues = {
+    "236": " Im in the large steps in this collage.",
+    "PACEMAKER": "Look at the notice board in ground floor.",
+    "369": "look 3rd floor notice board.",
+    "379": "look at 2nd floor notice board.",
+    "334": "FIND ME IN CANTEEN.",
+    "AMBULENCE": "Go to parking and find the code.",
+    "1028": "plate : 8196 .",
+    "8196": "bike.",
+    "ECG": "I'm in devotional.",
+    "OXYGEN": "Go to where you eat lunch today.",
+    "1500": "the water wants to touch the sky , but it cant.",
+    "RBC": "GANDHI JII🥸 statue.",
+    "781": "MAIN GATE.",
+    "0058": "EXTINGUISHER IN 3RD FLOOR.",
+    "3347": "NEAR BOYS HOSTEL STONE BENCH.",
+    "7125": "water aro in ground.",
+    "108": "be creative, I'm in 👉🏻EMERGENCY CALL👈🏻.",
+    "YELLOLW": "COME BACK TO DEPARTMENT ."
+    };
+
+    function sendMessage() {
+      const input = document.getElementById("user-input");
+      const message = input.value.trim().toUpperCase();
+      const chatBox = document.getElementById("chat-box");
+
+      if (message === "") return;
+
+      // User message
+      const userMsg = document.createElement("div");
+      userMsg.className = "message user";
+      userMsg.innerText = message;
+      chatBox.appendChild(userMsg);
+
+      // Bot reply
+      const botMsg = document.createElement("div");
+      botMsg.className = "message bot";
+      if (codes_and_clues[message]) {
+        botMsg.innerText = codes_and_clues[message];
+      } else {
+        botMsg.innerText = "❌ WRONG ANSWER , TRY AGAIN🔄";
+      }
+      chatBox.appendChild(botMsg);
+
+      // Scroll to bottom
+      chatBox.scrollTop = chatBox.scrollHeight;
+
+      // Clear input
+      input.value = "";
+    }
+
+    // Allow Enter key to send message
+    document.getElementById("user-input").addEventListener("keypress", function (e) {
+      if (e.key === "Enter") sendMessage();
+    });
+  </script>
+</body>
+</html>
